@@ -1,0 +1,54 @@
+:root {
+  --navy: #1d2740;
+  --soft: #56627d;
+  --coral: #ff5a3c;
+  --coral-deep: #c53a1f;
+  --cream: #f7f2e8;
+  --glass: rgba(255, 252, 246, 0.88);
+  --line: rgba(29, 39, 64, 0.14);
+  --font-sans: 'Sora', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-plain: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font: 400 0.98rem/1.65 var(--font-sans);
+  color: var(--navy);
+  background: linear-gradient(180deg, #b9d8ec 0%, #dcebf0 45%, #f3e7d6 100%);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
