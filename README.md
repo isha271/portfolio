@@ -5,7 +5,7 @@
 **An interactive 3D portfolio for an ML & GenAI engineer.**
 Explore a floating island where every landmark is a case study, or switch to a clean Plain View built for recruiters.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-black?style=for-the-badge&logo=vercel)](https://YOUR-VERCEL-URL.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-black?style=for-the-badge&logo=vercel)](https://portfolio-ishrivastava271-5763s-projects.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](#license)
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
