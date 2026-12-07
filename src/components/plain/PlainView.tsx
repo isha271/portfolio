@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Award, Download, ExternalLink, Github } from 'lucide-react';
+import { Download, ExternalLink, Github } from 'lucide-react';
 import {
   CERTIFICATION,
   EDUCATION,
+  ENGINEERING_STANDARDS,
   EXPERIENCE,
   HERO_STATS,
   PROFILE,
@@ -13,6 +14,8 @@ import {
 } from '../../data/portfolioData';
 import type { LightboxAsset } from '../../types/portfolio';
 import {
+  AegisTraceVisuals,
+  DocumentProVisuals,
   FinDocVisuals,
   InvertibleCipherVisuals,
   MessengerVisuals,
@@ -33,19 +36,21 @@ const PLAIN_SECTIONS = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'research', label: 'Research' },
-  { id: 'certs', label: 'Certifications' },
+  { id: 'architecture', label: 'Architecture' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
 
 const REEL_NAMES: Record<string, string> = {
+  aegistrace: 'AegisTrace zero-trust RAG',
+  documentpro: 'DocumentPro 6-agent RAG',
   'financial-doc-intel': 'Financial document intelligence',
   sugarsync: 'SugarSync glucose sensing',
   'invertible-nn-encryption': 'Neural-network encryption',
   'homomorphic-messenger': 'Self-destructing messenger',
 };
 
-const REEL_ACCENTS = ['#ff8a5b', '#7cf0c9', '#a99bff', '#ffd36e'];
+const REEL_ACCENTS = ['#58d5ff', '#8be9a8', '#ff8a5b', '#7cf0c9', '#a99bff', '#ffd36e'];
 
 export const PlainView: React.FC<PlainViewProps> = ({
   visible,
@@ -203,6 +208,10 @@ export const PlainView: React.FC<PlainViewProps> = ({
 
   const renderProjectVisual = (projectId: string) => {
     switch (projectId) {
+      case 'aegistrace':
+        return <AegisTraceVisuals variant="plain" />;
+      case 'documentpro':
+        return <DocumentProVisuals variant="plain" />;
       case 'financial-doc-intel':
         return <FinDocVisuals variant="plain" />;
       case 'sugarsync':
@@ -348,10 +357,46 @@ export const PlainView: React.FC<PlainViewProps> = ({
                     onPointerMove={handleCardPointerMove}
                     onPointerLeave={handleCardPointerLeave}
                   >
-                    <p className="mo">Education</p>
+                    <p className="mo">Education &amp; Certification</p>
                     <h3>{EDUCATION.institution}</h3>
                     <p className="mo" style={{ textTransform: 'none', letterSpacing: 0 }}>
                       {EDUCATION.degree} · {EDUCATION.period}
+                    </p>
+                    <p
+                      className="p-lead"
+                      style={{ fontSize: '0.84rem', margin: '0.75rem 0 0', lineHeight: 1.5 }}
+                    >
+                      Certification: {CERTIFICATION.provider} {CERTIFICATION.title} ({CERTIFICATION.duration},{' '}
+                      {CERTIFICATION.date}) ·{' '}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onZoomImage({
+                            src: PROFILE.images.udemy,
+                            alt: 'Udemy Machine Learning A-Z certificate',
+                          })
+                        }
+                        style={{
+                          background: 'none',
+                          border: 0,
+                          padding: 0,
+                          color: 'var(--a)',
+                          cursor: 'pointer',
+                          font: 'inherit',
+                          textDecoration: 'underline',
+                        }}
+                      >
+                        View certificate
+                      </button>{' '}
+                      ·{' '}
+                      <a
+                        href={CERTIFICATION.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: 'var(--a)' }}
+                      >
+                        Verify ↗
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -484,19 +529,33 @@ export const PlainView: React.FC<PlainViewProps> = ({
                               <span key={t}>{t}</span>
                             ))}
                           </div>
-                          {proj.githubUrl && (
-                            <div className="reel-link">
-                              <a
-                                className="p-btn"
-                                href={proj.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                tabIndex={i === reelIdx ? 0 : -1}
-                              >
-                                <Github size={15} />
-                                <span>View on GitHub</span>
-                                <ExternalLink size={13} />
-                              </a>
+                          {(proj.githubUrl || proj.demoUrl) && (
+                            <div className="reel-link" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                              {proj.githubUrl && (
+                                <a
+                                  className="p-btn"
+                                  href={proj.githubUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={i === reelIdx ? 0 : -1}
+                                >
+                                  <Github size={15} />
+                                  <span>View on GitHub</span>
+                                  <ExternalLink size={13} />
+                                </a>
+                              )}
+                              {proj.demoUrl && (
+                                <a
+                                  className="p-btn p"
+                                  href={proj.demoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={i === reelIdx ? 0 : -1}
+                                >
+                                  <span>Live Demo</span>
+                                  <ExternalLink size={13} />
+                                </a>
+                              )}
                             </div>
                           )}
                         </div>
@@ -555,49 +614,30 @@ export const PlainView: React.FC<PlainViewProps> = ({
             </div>
           </section>
 
-          <section className="sec" id="plain-certs">
+          <section className="sec" id="plain-architecture">
             <div className="shell rv">
-              <p className="pk">05 — Certifications</p>
+              <p className="pk">05 — Architecture</p>
               <h2>
-                Learning &amp; <em>certifications.</em>
+                System architecture &amp; <em>engineering standards.</em>
               </h2>
               <div className="p-grid">
-                <article
-                  className="p-card"
-                  onPointerMove={handleCardPointerMove}
-                  onPointerLeave={handleCardPointerLeave}
-                >
-                  <p className="mo">
-                    {CERTIFICATION.provider} · {CERTIFICATION.date} · {CERTIFICATION.duration}
-                  </p>
-                  <h3>{CERTIFICATION.title}</h3>
-                  <p className="p-lead" style={{ fontSize: '0.9rem', margin: '0.4rem 0 1.2rem' }}>
-                    Instructors: {CERTIFICATION.instructors}
-                  </p>
-                  <div className="p-row">
-                    <button
-                      type="button"
-                      className="p-btn p"
-                      onClick={() =>
-                        onZoomImage({
-                          src: PROFILE.images.udemy,
-                          alt: 'Udemy Machine Learning A-Z certificate',
-                        })
-                      }
-                    >
-                      <Award size={15} />
-                      <span>View certificate</span>
-                    </button>
-                    <a
-                      className="p-btn"
-                      href={CERTIFICATION.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Verify ↗
-                    </a>
-                  </div>
-                </article>
+                {ENGINEERING_STANDARDS.map((std) => (
+                  <article
+                    key={std.code}
+                    className="p-card"
+                    onPointerMove={handleCardPointerMove}
+                    onPointerLeave={handleCardPointerLeave}
+                  >
+                    <p className="mo">{std.code}</p>
+                    <h3>{std.title}</h3>
+                    <div className="met">
+                      <span>{std.metric}</span>
+                    </div>
+                    <p className="p-lead" style={{ fontSize: '0.9rem', margin: '0.4rem 0 0' }}>
+                      {std.detail}
+                    </p>
+                  </article>
+                ))}
               </div>
             </div>
           </section>

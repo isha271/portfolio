@@ -88,11 +88,11 @@ export const STOPS: StopMeta[] = [
 ];
 
 export const HERO_STATS: StatItem[] = [
-  { value: '0.92+', label: 'F1, financial risk classification', numeric: 0.92, decimals: 2, suffix: '+' },
-  { value: '0.868', label: 'R² glucose estimation', numeric: 0.868, decimals: 3, suffix: '' },
-  { value: '9.1', label: 'MAE ≈ mg/dL, glucose', numeric: 9.1, decimals: 1, suffix: '' },
-  { value: '30%', label: 'lower compute vs deeper flow baselines', numeric: 30, decimals: 0, suffix: '%' },
-  { value: '2', label: 'papers under review', numeric: 2, decimals: 0, suffix: '' },
+  { value: '0.924', label: 'F1, DocumentPro 6-agent RAG', numeric: 0.924, decimals: 3, suffix: '' },
+  { value: '42 ms', label: 'avg retrieval latency (DocumentPro)', numeric: 42, decimals: 0, suffix: ' ms' },
+  { value: '0', label: 'PII leaks, AegisTrace HMAC vault', numeric: 0, decimals: 0, suffix: '' },
+  { value: '0.868', label: 'R² glucose estimation (SugarSync)', numeric: 0.868, decimals: 3, suffix: '' },
+  { value: '6', label: 'end-to-end AI & ML systems shipped', numeric: 6, decimals: 0, suffix: '' },
 ];
 
 export const WELCOME_PILLARS = [
@@ -115,6 +115,74 @@ export const WELCOME_PILLARS = [
 ];
 
 export const PROJECTS: ProjectInfo[] = [
+  {
+    id: 'aegistrace',
+    category: 'Zero-Trust AI · Enterprise RAG',
+    title: 'AegisTrace',
+    subtitle: 'Zero-Trust, Cryptographically Verifiable Enterprise RAG Control Plane',
+    badge: 'Flagship · Live Demo',
+    problem:
+      'Regulated FinTech, HealthTech, and Legal teams cannot send raw PII/PHI to external LLMs, defend against indirect prompt injections in retrieved chunks, or prove audit integrity.',
+    built:
+      'Built an enterprise RAG control plane with a deterministic HMAC-SHA256 PII/PHI vault ([SSN_3b91e0a2] tokenization before indexing), multi-signal prompt-injection guard, BM25Okapi + TF-IDF RRF (k=60) hybrid retrieval, claim-level [chunk_id] faithfulness verifier, 3-tier semantic cache router, and a SHA-256 hash-chained audit ledger.',
+    result:
+      'Achieved zero PII leakage in CI-gated evals, full cryptographic tamper-evidence via GET /v1/audit/verify, and sub-second semantic cache routing across FinTech, HealthTech, and Legal workloads.',
+    bullets: [
+      'Deterministic HMAC-SHA256 PII/PHI Vault tokenizes sensitive spans before vector indexing, caching, or LLM calls.',
+      'Hybrid retrieval (BM25Okapi k1=1.5, b=0.75 + L2-normalized TF-IDF Cosine + RRF k=60) with claim-level [chunk_id] verification.',
+      'Semantic Cache & Router (CACHE_HIT, FAST_EXTRACTIVE, DEEP_SYNTHESIS) tracking P50/P95 latency and USD cost saved, backed by a SHA-256 hash-chained audit ledger.',
+    ],
+    stats: [
+      { value: '0', label: 'PII leaks (CI-gated)' },
+      { value: 'RRF k=60', label: 'BM25 + TF-IDF hybrid' },
+      { value: 'SHA-256', label: 'hash-chained audit ledger' },
+      { value: '3 tiers', label: 'cache & route control' },
+    ],
+    tags: [
+      'Zero-Trust RAG',
+      'HMAC-SHA256 Vault',
+      'BM25Okapi + RRF',
+      'Prompt-Injection Guard',
+      'Audit Ledger',
+      'CI Eval Harness',
+    ],
+    githubUrl: 'https://github.com/isha271/aegistrace',
+    demoUrl: 'https://aegistrace-three.vercel.app/',
+  },
+  {
+    id: 'documentpro',
+    category: 'Multi-Agent AI · Self-Healing RAG',
+    title: 'DocumentPro',
+    subtitle: 'Enterprise Multi-Agent Self-Healing RAG Platform (6-Agent Pipeline)',
+    badge: 'Flagship · Live Demo',
+    problem:
+      'Single-LLM zero-shot and naive top-k vector RAG pipelines suffer from high hallucination rates (7.6%–14.8%) and lack deterministic compliance checks across enterprise regulations.',
+    built:
+      'Engineered a 6-agent orchestration pipeline (DocumentAnalyzer → RiskDetector → FactChecker → ComplianceValidator → ExplainabilityAgent → ReportGenerator) paired with Hybrid RAG (55% Dense + 45% BM25 + MMR λ=0.75), a 5-layer self-healing hallucination detector, FastAPI, Celery/Redis, WebSockets, and Next.js 15.',
+    result:
+      'Reached 0.924 F1 (0.931 Precision, 0.917 Recall), cut hallucinations to 1.4% (95.8% detection rate), and delivered 42 ms average retrieval latency across GDPR, SOC 2, HIPAA, SOX, and ISO 27001 checks.',
+    bullets: [
+      '6-agent pipeline with specialized RiskDetector, FactChecker, and ComplianceValidator (GDPR, SOC 2, HIPAA, SOX, ISO 27001).',
+      '5-layer self-healing hallucination detector cuts hallucination rate from 14.8% (GPT-4 zero-shot) and 7.6% (Naive RAG) down to 1.4%.',
+      'Production stack: FastAPI + SQLAlchemy 2.0 + Celery/Redis + WebSocket streaming + Next.js 15 & TypeScript.',
+    ],
+    stats: [
+      { value: '0.924', label: 'F1 score (vs 0.820 Naive RAG)' },
+      { value: '1.4%', label: 'hallucination rate (95.8% detected)' },
+      { value: '42 ms', label: 'avg hybrid retrieval latency' },
+      { value: '6 agents', label: 'self-healing orchestration' },
+    ],
+    tags: [
+      'Multi-Agent RAG',
+      'FastAPI',
+      'Next.js 15',
+      'TypeScript',
+      'Celery & Redis',
+      'GDPR / HIPAA / SOC 2',
+    ],
+    githubUrl: 'https://github.com/isha271/DocumentPro',
+    demoUrl: 'https://documentpro-eight.vercel.app',
+  },
   {
     id: 'financial-doc-intel',
     category: 'RAG · Explainable AI',
@@ -218,6 +286,92 @@ export const SUGARSYNC_FEATURES = [
   { domain: 'HRV & Quality', count: 10, examples: 'HR (bpm), RMSSD, SDNN, PPI mean/std, pNN50, SQI (≥ 0.6 gate)' },
 ];
 
+export const AEGISTRACE_CAPABILITIES = [
+  {
+    layer: '01 · PII/PHI Vault',
+    mechanism: 'Deterministic HMAC-SHA256',
+    guarantee: 'Tokenizes spans ([SSN_3b91e0a2]) before indexing, caching, or LLM inference (0 PII leaks)',
+  },
+  {
+    layer: '02 · Injection Guard',
+    mechanism: 'Multi-signal ingress & chunk scanner',
+    guarantee: 'Blocks adversarial instructions in both user queries and ingested enterprise documents',
+  },
+  {
+    layer: '03 · Hybrid Retrieval',
+    mechanism: 'BM25Okapi (k1=1.5, b=0.75) + L2 TF-IDF',
+    guarantee: 'Reciprocal Rank Fusion (k=60) ranked for exact regulatory & numerical recall (Recall@4, MRR@4)',
+  },
+  {
+    layer: '04 · Faithfulness & Cache',
+    mechanism: 'Claim-level verifier + 3-tier router',
+    guarantee: 'Atomic [chunk_id] citations + CACHE_HIT / FAST_EXTRACTIVE / DEEP_SYNTHESIS latency & cost tracking',
+  },
+  {
+    layer: '05 · Audit Ledger',
+    mechanism: 'SHA-256 hash-chained log',
+    guarantee: 'Cryptographically verifiable tamper-evident trail exposed via GET /v1/audit/verify',
+  },
+];
+
+export const DOCUMENTPRO_BENCHMARKS = [
+  {
+    system: 'Single LLM (GPT-4 Zero-Shot)',
+    f1: '0.710',
+    precision: '0.690',
+    recall: '0.730',
+    hallucination: '14.8%',
+    latency: '1,850 ms',
+  },
+  {
+    system: 'Naive Vector RAG (Top-K)',
+    f1: '0.820',
+    precision: '0.800',
+    recall: '0.840',
+    hallucination: '7.6%',
+    latency: '145 ms',
+  },
+  {
+    system: 'DocumentPro (6-Agent Self-Healing RAG)',
+    f1: '0.924',
+    precision: '0.931',
+    recall: '0.917',
+    hallucination: '1.4%',
+    latency: '42 ms',
+  },
+];
+
+export const ENGINEERING_STANDARDS = [
+  {
+    code: 'SYS-01',
+    title: 'Zero-Trust AI Control Planes',
+    detail:
+      'Deterministic HMAC-SHA256 PII/PHI tokenization before indexing, multi-signal prompt-injection scanning on retrieved chunks, and tamper-evident SHA-256 hash-chained audit ledgers.',
+    metric: '0 PII leaks · GET /v1/audit/verify',
+  },
+  {
+    code: 'SYS-02',
+    title: 'Self-Healing Multi-Agent RAG',
+    detail:
+      'Hybrid Dense + BM25 + MMR retrieval paired with specialized analyzer, risk, fact-checker, and compliance agents plus 5-layer hallucination verification.',
+    metric: '0.924 F1 · 1.4% hallucination · 42 ms',
+  },
+  {
+    code: 'SYS-03',
+    title: 'CI-Gated Evaluation & Leakage Prevention',
+    detail:
+      'Subject-disjoint 70/15/15 splits for physiological time series and automated Recall@4, MRR@4, faithfulness, and adversarial block checks on every build.',
+    metric: '0.868 R² · 0.959 AUC · CI eval gates',
+  },
+  {
+    code: 'SYS-04',
+    title: 'Explainability & Production Delivery',
+    detail:
+      'Every high-stakes prediction ships with SHAP, LIME, LRP, or inline [chunk_id] attribution behind FastAPI, Celery/Redis, WebSockets, Next.js 15, and React UIs.',
+    metric: 'SHAP · LIME · LRP · FastAPI · Next.js 15',
+  },
+];
+
 export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
     status: 'Under review',
@@ -285,21 +439,35 @@ export const WORKSHOP_SKILL_GROUPS = [
     ],
   },
   {
-    title: 'GenAI',
+    title: 'GenAI & Zero-Trust RAG',
     items: [
-      'RAG',
+      'Multi-Agent RAG',
+      'BM25Okapi + RRF',
+      'HMAC-SHA256 Vault',
+      'Prompt-Injection Guard',
       'LangChain',
       'LlamaIndex',
       'FAISS',
       'FinBERT',
-      'Mixture of experts',
-      'Agentic pipelines',
-      'Prompt engineering',
+      'Mixture of Experts',
     ],
   },
   {
     title: 'Explainability and shipping',
-    items: ['SHAP', 'LIME', 'LRP', 'FastAPI', 'React', 'Docker', 'Git', 'Weights & Biases', 'Arduino'],
+    items: [
+      'SHAP',
+      'LIME',
+      'LRP',
+      'FastAPI',
+      'Next.js 15',
+      'React',
+      'TypeScript',
+      'Celery & Redis',
+      'WebSockets',
+      'Docker',
+      'Weights & Biases',
+      'Arduino',
+    ],
   },
   {
     title: 'Languages',
@@ -317,6 +485,9 @@ export const SKILL_GROUPS = [
       'LightGBM',
       'FinBERT',
       'Mixture of Experts',
+      'Multi-Agent RAG',
+      'BM25Okapi + RRF',
+      'HMAC-SHA256 Vault',
       'FAISS',
       'LangChain',
       'Normalizing Flows',
@@ -325,7 +496,9 @@ export const SKILL_GROUPS = [
       'LIME',
       'LRP',
       'FastAPI',
+      'Next.js 15',
       'React',
+      'TypeScript',
       'Arduino',
       'TenSEAL',
       'Python',
@@ -340,8 +513,10 @@ export const SKILL_GROUPS = [
       'Computer Vision',
       'Reinforcement Learning',
       'LlamaIndex',
-      'Prompt Engineering',
-      'Agentic Pipelines',
+      'Celery & Redis',
+      'WebSockets',
+      'SQLAlchemy 2.0',
+      'Prompt-Injection Guard',
       'Docker',
       'Git',
       'Weights & Biases',

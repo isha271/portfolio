@@ -1,5 +1,10 @@
 import React from 'react';
-import { SUGARSYNC_BENCHMARKS, SUGARSYNC_FEATURES } from '../../data/portfolioData';
+import {
+  AEGISTRACE_CAPABILITIES,
+  DOCUMENTPRO_BENCHMARKS,
+  SUGARSYNC_BENCHMARKS,
+  SUGARSYNC_FEATURES,
+} from '../../data/portfolioData';
 
 interface VisualProps {
   variant?: 'world' | 'plain';
@@ -185,6 +190,109 @@ export const MessengerVisuals: React.FC<VisualProps> = ({ variant = 'world' }) =
               <small>{s.detail}</small>
             </div>
           ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const AegisTraceVisuals: React.FC<VisualProps> = ({ variant = 'world' }) => {
+  return (
+    <div className={`proj-vis ${variant}`}>
+      <div className="vis-block">
+        <div className="vis-heading">Zero-trust control plane architecture</div>
+        <div className="vis-table-wrap">
+          <table className="vis-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Mechanism</th>
+                <th>Verification &amp; Guarantee</th>
+              </tr>
+            </thead>
+            <tbody>
+              {AEGISTRACE_CAPABILITIES.map((row) => (
+                <tr key={row.layer}>
+                  <td>
+                    <b>{row.layer}</b>
+                  </td>
+                  <td>{row.mechanism}</td>
+                  <td className="hi">{row.guarantee}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="vis-spec-grid">
+        <div>
+          <span>Semantic router</span>
+          <b>CACHE_HIT · FAST_EXTRACTIVE · DEEP_SYNTHESIS (P50/P95 + USD saved)</b>
+        </div>
+        <div>
+          <span>CI eval harness</span>
+          <b>Recall@4 · MRR@4 · Avg Faithfulness · PII Leak Count = 0</b>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const DocumentProVisuals: React.FC<VisualProps> = ({ variant = 'world' }) => {
+  const agents = [
+    { step: '01', name: 'Analyzer', detail: 'Structure & chunks' },
+    { step: '02', name: 'RiskDetector', detail: 'Clause risk flags' },
+    { step: '03', name: 'FactChecker', detail: '5-layer verification' },
+    { step: '04', name: 'Compliance', detail: 'GDPR/HIPAA/SOC 2' },
+    { step: '05', name: 'Explain', detail: 'Attribution trace' },
+    { step: '06', name: 'Report', detail: 'Streaming synthesis' },
+  ];
+
+  return (
+    <div className={`proj-vis ${variant}`}>
+      <div className="vis-block">
+        <div className="vis-heading">6-agent self-healing pipeline (55% Dense + 45% BM25 + MMR λ=0.75)</div>
+        <div className="vis-pipeline">
+          {agents.map((a) => (
+            <div className="vis-step" key={a.step}>
+              <span className="step-num">{a.step}</span>
+              <b>{a.name}</b>
+              <small>{a.detail}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="vis-block">
+        <div className="vis-heading">Benchmark comparison vs baselines</div>
+        <div className="vis-table-wrap">
+          <table className="vis-table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>F1</th>
+                <th>Precision / Recall</th>
+                <th>Hallucination</th>
+                <th>Avg Latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DOCUMENTPRO_BENCHMARKS.map((row) => (
+                <tr key={row.system}>
+                  <td>
+                    <b>{row.system}</b>
+                  </td>
+                  <td className="hi">{row.f1}</td>
+                  <td>
+                    {row.precision} / {row.recall}
+                  </td>
+                  <td className="hi">{row.hallucination}</td>
+                  <td>{row.latency}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

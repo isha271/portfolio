@@ -729,8 +729,9 @@ h3.g {
 /* World-mode AI Assistant button positioning */
 .chat-fab.world {
   position: fixed;
-  left: 1.2rem;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  right: max(20px, env(safe-area-inset-right, 0px));
+  left: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
   z-index: 22;
   display: inline-flex;
   align-items: center;
@@ -762,8 +763,9 @@ body.in .chat-fab.world {
 
 .chat-panel.world {
   position: fixed;
-  left: 1.2rem;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 4.3rem);
+  right: max(20px, env(safe-area-inset-right, 0px));
+  left: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 138px);
   z-index: 35;
   width: min(22.5rem, calc(100vw - 2.4rem));
   height: min(28rem, 66svh);

@@ -49,6 +49,7 @@ export interface ProjectInfo {
   stats?: StatItem[];
   tags: string[];
   githubUrl?: string;
+  demoUrl?: string;
   demo?: DemoKind;
 }
 

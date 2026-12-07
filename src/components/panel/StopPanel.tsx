@@ -15,6 +15,8 @@ import { AvalancheDemo } from '../demos/AvalancheDemo';
 import { PpgSignalDemo } from '../demos/PpgSignalDemo';
 import { RagIntelDemo } from '../demos/RagIntelDemo';
 import {
+  AegisTraceVisuals,
+  DocumentProVisuals,
   FinDocVisuals,
   InvertibleCipherVisuals,
   MessengerVisuals,
@@ -83,10 +85,12 @@ export const StopPanel: React.FC<StopPanelProps> = ({
     }
   }, [activeStop]);
 
-  const finDoc = PROJECTS[0];
-  const sugarSync = PROJECTS[1];
-  const invCipher = PROJECTS[2];
-  const messenger = PROJECTS[3];
+  const aegisTrace = PROJECTS.find((p) => p.id === 'aegistrace')!;
+  const documentPro = PROJECTS.find((p) => p.id === 'documentpro')!;
+  const finDoc = PROJECTS.find((p) => p.id === 'financial-doc-intel')!;
+  const sugarSync = PROJECTS.find((p) => p.id === 'sugarsync')!;
+  const invCipher = PROJECTS.find((p) => p.id === 'invertible-nn-encryption')!;
+  const messenger = PROJECTS.find((p) => p.id === 'homomorphic-messenger')!;
 
   const renderStopContent = () => {
     switch (activeStop) {
@@ -100,10 +104,10 @@ export const StopPanel: React.FC<StopPanelProps> = ({
             </p>
             <StatsGrid
               items={[
-                { value: '0.92+', label: 'F1 on financial-risk classification' },
+                { value: '0.924', label: 'F1, DocumentPro 6-agent RAG' },
+                { value: '0', label: 'PII leaks, AegisTrace vault' },
                 { value: '0.868', label: 'R² for glucose estimation' },
-                { value: '30%', label: 'lower compute, invertible cipher' },
-                { value: '~80%', label: 'less analyst review time' },
+                { value: '42 ms', label: 'avg retrieval latency' },
               ]}
             />
             <h3 className="g">What I bring</h3>
@@ -167,6 +171,83 @@ export const StopPanel: React.FC<StopPanelProps> = ({
       case 2:
         return (
           <>
+            {aegisTrace.badge && <span className="badge">{aegisTrace.badge}</span>}
+            <h3 className="g">{aegisTrace.title}</h3>
+            <CaseStudyBlock
+              problem={aegisTrace.problem}
+              built={aegisTrace.built}
+              result={aegisTrace.result}
+            />
+            {aegisTrace.stats && <StatsGrid items={aegisTrace.stats} />}
+            <AegisTraceVisuals variant="world" />
+            <TagsList tags={aegisTrace.tags} />
+            <div className="row">
+              {aegisTrace.githubUrl && (
+                <a
+                  className="btn"
+                  href={aegisTrace.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={15} />
+                  <span>AegisTrace on GitHub</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
+              {aegisTrace.demoUrl && (
+                <a
+                  className="btn o"
+                  href={aegisTrace.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+
+            <hr className="sep" />
+
+            {documentPro.badge && <span className="badge">{documentPro.badge}</span>}
+            <h3 className="g">{documentPro.title}</h3>
+            <CaseStudyBlock
+              problem={documentPro.problem}
+              built={documentPro.built}
+              result={documentPro.result}
+            />
+            {documentPro.stats && <StatsGrid items={documentPro.stats} />}
+            <DocumentProVisuals variant="world" />
+            <TagsList tags={documentPro.tags} />
+            <div className="row">
+              {documentPro.githubUrl && (
+                <a
+                  className="btn"
+                  href={documentPro.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={15} />
+                  <span>DocumentPro on GitHub</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
+              {documentPro.demoUrl && (
+                <a
+                  className="btn o"
+                  href={documentPro.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+
+            <hr className="sep" />
+
+            <h3 className="g">{finDoc.title}</h3>
             <CaseStudyBlock
               problem={finDoc.problem}
               built={finDoc.built}

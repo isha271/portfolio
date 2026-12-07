@@ -11,7 +11,19 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['best', 'top', 'favorite', 'favourite', 'standout', 'flagship', 'strongest', 'highlight'],
     weight: 2,
     answer:
-      'Her flagship projects are Financial Document Intelligence (MoE + FinBERT RAG with FAISS, hitting 0.92+ F1 and cutting analyst review time by ~80%) and SugarSync (custom dual-wavelength NIR/PPG Arduino hardware + XGBoost/LightGBM reaching R² = 0.868 and MAE ≈ 9.1 mg/dL). Both emphasize end-to-end ownership and SHAP/LIME explainability.',
+      'Her flagship systems are AegisTrace (Zero-Trust Enterprise RAG control plane with HMAC-SHA256 PII/PHI vault and SHA-256 hash-chained audit ledger, live at aegistrace-three.vercel.app), DocumentPro (6-agent self-healing RAG hitting 0.924 F1, 1.4% hallucination rate, and 42 ms latency, live at documentpro-eight.vercel.app), and SugarSync (dual-wavelength NIR/PPG glucose hardware + XGBoost reaching R² = 0.868).',
+  },
+  {
+    keywords: ['aegistrace', 'aegis', 'zero-trust', 'pii', 'phi', 'vault', 'audit', 'ledger', 'injection', 'bm25', 'rrf'],
+    weight: 3,
+    answer:
+      'AegisTrace (github.com/isha271/aegistrace · demo: aegistrace-three.vercel.app) is a zero-trust, cryptographically verifiable enterprise RAG control plane. It uses deterministic HMAC-SHA256 PII/PHI tokenization, a multi-signal prompt-injection guard, BM25Okapi + L2 TF-IDF RRF (k=60) retrieval, claim-level [chunk_id] verification, a 3-tier semantic cache router, and a SHA-256 hash-chained audit ledger.',
+  },
+  {
+    keywords: ['documentpro', 'docpro', 'self-healing', 'multi-agent', 'hallucination', 'compliance', 'gdpr', 'hipaa', 'soc2', 'nextjs'],
+    weight: 3,
+    answer:
+      'DocumentPro (github.com/isha271/DocumentPro · demo: documentpro-eight.vercel.app) is a 6-agent self-healing RAG platform (FastAPI + Celery/Redis + WebSockets + Next.js 15). It achieves 0.924 F1 (0.931 Precision, 0.917 Recall), reduces hallucinations to 1.4% (95.8% detection), and delivers 42 ms average retrieval latency across GDPR, SOC 2, HIPAA, SOX, and ISO 27001 checks.',
   },
   {
     keywords: ['hire', 'why', 'fit', 'role', 'strength', 'bring', 'candidate', 'recruit', 'looking', 'open'],
@@ -56,7 +68,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['stack', 'skill', 'skills', 'tech', 'tool', 'tools', 'language', 'languages', 'framework', 'python', 'pytorch', 'react', 'fastapi'],
     weight: 2,
     answer:
-      'Core ML & GenAI stack: PyTorch, TensorFlow, XGBoost, LightGBM, FinBERT, Mixture-of-Experts, FAISS, LangChain, LlamaIndex, Normalizing Flows, SHAP, LIME, LRP, and TenSEAL. For shipping & engineering: FastAPI, React, Docker, Git, Weights & Biases, Arduino, Python, Java, C++, and JavaScript.',
+      'Core ML & GenAI stack: PyTorch, TensorFlow, XGBoost, LightGBM, Multi-Agent RAG, BM25Okapi + RRF, HMAC-SHA256 Vault, FinBERT, Mixture-of-Experts, FAISS, LangChain, Normalizing Flows, SHAP, LIME, LRP, and TenSEAL. For shipping & engineering: FastAPI, Next.js 15, React, TypeScript, Celery & Redis, WebSockets, Docker, Arduino, Python, Java, C++, and JavaScript.',
   },
   {
     keywords: ['education', 'college', 'vit', 'chennai', 'degree', 'btech', 'graduate', 'graduation', 'university', 'cert', 'certificate', 'udemy'],
