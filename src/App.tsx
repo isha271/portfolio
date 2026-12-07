@@ -63,9 +63,9 @@ export const App: React.FC = () => {
           if (prev[index]) return prev;
           const next = { ...prev, [index]: true };
           const nextCount = Object.keys(next).length;
-          if (nextCount === STOPS.length && !nudgedRef.current && index !== 7) {
+          if (nextCount === STOPS.length && !nudgedRef.current && index !== STOPS.length - 1) {
             nudgedRef.current = true;
-            showToast('You’ve toured the whole island. Tap to say hello.', 5000, 7);
+            showToast('You’ve toured the whole island. Tap to say hello.', 5000, STOPS.length - 1);
           }
           return next;
         });

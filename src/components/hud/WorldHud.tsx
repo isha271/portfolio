@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Compass,
+  Cpu,
   FlaskConical,
   GraduationCap,
   Hammer,
@@ -10,6 +11,7 @@ import {
   Moon,
   Palette,
   Radio,
+  ShieldCheck,
   Sun,
   Sunset,
   Volume2,
@@ -17,7 +19,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { PROFILE, STOPS } from '../../data/portfolioData';
-import type { TimeOfDay } from '../../types/portfolio';
+import type { StopSlug, TimeOfDay } from '../../types/portfolio';
 
 interface WorldHudProps {
   entered: boolean;
@@ -32,16 +34,18 @@ interface WorldHudProps {
   onOpenPlain: () => void;
 }
 
-const STOP_ICONS = [
-  Compass,
-  FlaskConical,
-  Library,
-  Lock,
-  Palette,
-  Hammer,
-  GraduationCap,
-  Radio,
-];
+const STOP_ICONS: Record<StopSlug, LucideIcon> = {
+  welcome: Compass,
+  lab: FlaskConical,
+  citadel: ShieldCheck,
+  foundry: Cpu,
+  library: Library,
+  vault: Lock,
+  studio: Palette,
+  workshop: Hammer,
+  campus: GraduationCap,
+  lighthouse: Radio,
+};
 
 const TOD_META: Record<TimeOfDay, { label: string; nextHint: string; Icon: LucideIcon }> = {
   day: { label: 'Sunset', nextHint: 'Switch to Sunset', Icon: Sunset },
@@ -140,7 +144,7 @@ export const WorldHud: React.FC<WorldHudProps> = ({
           <span>Map</span>
         </button>
         {STOPS.map((stop) => {
-          const Icon = STOP_ICONS[stop.index];
+          const Icon = STOP_ICONS[stop.slug] ?? Compass;
           const isAct = activeStop === stop.index;
           const isVis = !!visited[stop.index];
           return (
