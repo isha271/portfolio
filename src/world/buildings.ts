@@ -58,6 +58,79 @@ function buildLab(group: THREE.Group, entry: BuildingEntry): void {
   entry.floaters.push({ obj: holoRing, baseY: 2.55, phase: 0.4, amp: 0.1 });
 }
 
+function buildCitadel(group: THREE.Group, entry: BuildingEntry): void {
+  // Zero-trust AegisTrace security citadel: octagonal base + twin glass telemetry fins + hash-chain beacon
+  addCylinder(group, 1.85, 2.05, 0.35, PALETTE.navy, 0, 0.18, 0, 8);
+  addCylinder(group, 1.35, 1.5, 2.1, PALETTE.slate, 0, 1.4, 0, 8);
+  addCylinder(group, 1.48, 1.48, 0.22, PALETTE.cream, 0, 2.52, 0, 8);
+
+  // Glowing HMAC-SHA256 shield ring & security core
+  addBox(group, 0.65, 1.1, 0.06, PALETTE.glass, -0.55, 1.4, 1.38);
+  addBox(group, 0.65, 1.1, 0.06, PALETTE.glass, 0.55, 1.4, 1.38);
+  addBox(group, 0.52, 0.95, 0.08, PALETTE.coral, 0, 0.65, 1.42);
+
+  const shieldRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.95, 0.055, 8, 32),
+    new THREE.MeshBasicMaterial({ color: 0x58d5ff, transparent: true, opacity: 0.85 })
+  );
+  shieldRing.position.set(0, 3.05, 0);
+  shieldRing.rotation.x = Math.PI / 2;
+  group.add(shieldRing);
+  entry.floaters.push({ obj: shieldRing, baseY: 3.05, phase: 0.2, amp: 0.12 });
+
+  // Hash-chain audit blocks orbiting the spire
+  const chainOrbit = new THREE.Group();
+  chainOrbit.position.set(0, 3.65, 0);
+  [0x58d5ff, PALETTE.gold, PALETTE.mint, PALETTE.coral].forEach((col, idx) => {
+    const a = (idx / 4) * Math.PI * 2;
+    addBox(chainOrbit, 0.22, 0.22, 0.22, col, Math.cos(a) * 0.95, 0, Math.sin(a) * 0.95);
+  });
+  group.add(chainOrbit);
+  entry.spinner = chainOrbit;
+  entry.spinAxis = 'y';
+  entry.spinSpeed = 0.85;
+
+  addCylinder(group, 0.14, 0.22, 1.1, PALETTE.navy, 0, 3.2, 0, 8);
+  entry.led = addSphere(group, 0.16, 0x58d5ff, 0, 3.9, 0, {
+    emissive: 0x58d5ff,
+    emissiveIntensity: 0.85,
+  });
+}
+
+function buildFoundry(group: THREE.Group, entry: BuildingEntry): void {
+  // DocumentPro 6-agent self-healing AI foundry: twin-wing glass & navy hub + 6 orbiting agent nodes
+  addBox(group, 3.3, 0.24, 2.5, PALETTE.sand, 0, 0.12, 0);
+  addBox(group, 2.9, 1.85, 2.1, PALETTE.cream, 0, 1.16, 0);
+  addBox(group, 3.1, 0.2, 2.3, PALETTE.navy, 0, 2.18, 0);
+  addBox(group, 1.5, 0.95, 1.35, PALETTE.slate, 0, 2.75, -0.1);
+
+  // Panoramic lit glass bays
+  addBox(group, 2.2, 0.8, 0.06, PALETTE.glass, 0, 1.2, 1.07);
+  addBox(group, 1.1, 0.48, 0.06, PALETTE.glass, 0, 2.75, 0.6);
+
+  // 6-agent orbiting ring above the core
+  const agentRing = new THREE.Group();
+  agentRing.position.set(0, 3.8, 0);
+  const agentColors = [0x8be9a8, 0x58d5ff, PALETTE.gold, PALETTE.coral, PALETTE.mint, PALETTE.cream];
+  agentColors.forEach((col, idx) => {
+    const a = (idx / 6) * Math.PI * 2;
+    addSphere(agentRing, 0.13, col, Math.cos(a) * 1.1, 0, Math.sin(a) * 1.1, {
+      emissive: col,
+      emissiveIntensity: 0.55,
+    });
+  });
+  group.add(agentRing);
+  entry.spinner = agentRing;
+  entry.spinAxis = 'y';
+  entry.spinSpeed = 0.75;
+
+  const core = addSphere(group, 0.24, 0x8be9a8, 0, 3.8, 0, {
+    emissive: 0x8be9a8,
+    emissiveIntensity: 0.65,
+  });
+  entry.floaters.push({ obj: core, baseY: 3.8, phase: 0.9, amp: 0.1 });
+}
+
 function buildLibrary(group: THREE.Group, entry: BuildingEntry): void {
   addBox(group, 3.2, 0.25, 2.8, PALETTE.sand, 0, 0.12, 0);
   addBox(group, 2.6, 2.8, 2.2, PALETTE.cream, 0, 1.65, -0.2);
@@ -249,6 +322,8 @@ function buildLighthouse(group: THREE.Group, entry: BuildingEntry): void {
 
 const BUILDERS: Array<(g: THREE.Group, e: BuildingEntry) => void> = [
   buildLab,
+  buildCitadel,
+  buildFoundry,
   buildLibrary,
   buildVault,
   buildStudio,
@@ -350,9 +425,11 @@ export function createWorldBuildings(
   stops[0] = signpost;
 
   // Signature glow sprites
-  addGlowSprite(stops[7], glowTexture, 0, 3.7, 0, 0xffd77a, 6.2, 0.25, 0.7, glowRegistry);
+  addGlowSprite(stops[9], glowTexture, 0, 3.7, 0, 0xffd77a, 6.2, 0.25, 0.7, glowRegistry);
   addGlowSprite(stops[1], glowTexture, 1, 3, -0.5, 0xff5a3c, 1.3, 0.3, 0.6, glowRegistry);
-  addGlowSprite(stops[3], glowTexture, 0, 1.1, 1.5, 0xff5a3c, 2.4, 0, 0.5, glowRegistry);
+  addGlowSprite(stops[2], glowTexture, 0, 3.9, 0, 0x58d5ff, 2.0, 0.2, 0.65, glowRegistry);
+  addGlowSprite(stops[3], glowTexture, 0, 3.8, 0, 0x8be9a8, 2.0, 0.2, 0.65, glowRegistry);
+  addGlowSprite(stops[5], glowTexture, 0, 1.1, 1.5, 0xff5a3c, 2.4, 0, 0.5, glowRegistry);
 
   return { stops, buildings, pickables, windowMaterials };
 }

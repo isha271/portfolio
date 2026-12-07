@@ -51,7 +51,7 @@ export function createEnvironment(
   // Main plateau & cliff underside
   const grass = addMesh(
     island,
-    new THREE.CylinderGeometry(13, 12, 1.4, 36),
+    new THREE.CylinderGeometry(14.5, 13.4, 1.4, 40),
     PALETTE.grass,
     0,
     -0.7,
@@ -59,7 +59,7 @@ export function createEnvironment(
   );
   grass.castShadow = false;
 
-  const cliff = addMesh(island, new THREE.ConeGeometry(12, 10, 9), PALETTE.rock, 0, -6.4, 0);
+  const cliff = addMesh(island, new THREE.ConeGeometry(13.4, 10.5, 10), PALETTE.rock, 0, -6.65, 0);
   cliff.rotation.x = Math.PI;
 
   const outerRing = addMesh(
@@ -116,7 +116,7 @@ export function createEnvironment(
     const rr = 3 + rnd() * 9.3;
     const x = Math.cos(ang) * rr;
     const z = Math.sin(ang) * rr;
-    let ok = rr > 2.8 && rr < 12.2 && !(rr > 5.3 && rr < 6.8);
+    let ok = rr > 2.8 && rr < 13.6 && !(rr > 5.3 && rr < 6.8);
 
     for (let q = 1; q <= BUILDING_COUNT && ok; q++) {
       const p = stops[q]?.position;

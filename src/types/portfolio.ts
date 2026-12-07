@@ -5,6 +5,8 @@ export type DemoKind = 'ppg' | 'rag' | 'avalanche';
 export type StopSlug =
   | 'welcome'
   | 'lab'
+  | 'citadel'
+  | 'foundry'
   | 'library'
   | 'vault'
   | 'studio'

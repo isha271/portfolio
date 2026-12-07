@@ -35,8 +35,8 @@ const PLAIN_SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'research', label: 'Research' },
   { id: 'architecture', label: 'Architecture' },
+  { id: 'research', label: 'Research' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -299,8 +299,9 @@ export const PlainView: React.FC<PlainViewProps> = ({
                       {EDUCATION.degree}, {EDUCATION.institution}, 2026
                     </li>
                     <li>
-                      4 end-to-end projects: financial-risk classification, glucose estimation from
-                      custom hardware, neural encryption, homomorphic messenger
+                      6 end-to-end projects: zero-trust RAG control planes, multi-agent document AI,
+                      financial-risk classification, glucose estimation from custom hardware, neural
+                      encryption, homomorphic messenger
                     </li>
                     <li>2 papers under review · 4-week AI QA internship (letter: “excellent”)</li>
                   </ul>
@@ -387,16 +388,7 @@ export const PlainView: React.FC<PlainViewProps> = ({
                         }}
                       >
                         View certificate
-                      </button>{' '}
-                      ·{' '}
-                      <a
-                        href={CERTIFICATION.verifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: 'var(--a)' }}
-                      >
-                        Verify ↗
-                      </a>
+                      </button>
                     </p>
                   </div>
                 </div>
@@ -461,7 +453,7 @@ export const PlainView: React.FC<PlainViewProps> = ({
             <div className="shell rv">
               <p className="pk">03 — Projects</p>
               <h2>
-                Four projects, <em>end to end.</em>
+                Six projects, <em>end to end.</em>
               </h2>
             </div>
 
@@ -576,9 +568,37 @@ export const PlainView: React.FC<PlainViewProps> = ({
             </div>
           </section>
 
+          <section className="sec" id="plain-architecture">
+            <div className="shell rv">
+              <p className="pk">04 — Architecture</p>
+              <h2>
+                System architecture &amp; <em>engineering standards.</em>
+              </h2>
+              <div className="p-grid">
+                {ENGINEERING_STANDARDS.map((std) => (
+                  <article
+                    key={std.code}
+                    className="p-card"
+                    onPointerMove={handleCardPointerMove}
+                    onPointerLeave={handleCardPointerLeave}
+                  >
+                    <p className="mo">{std.code}</p>
+                    <h3>{std.title}</h3>
+                    <div className="met">
+                      <span>{std.metric}</span>
+                    </div>
+                    <p className="p-lead" style={{ fontSize: '0.9rem', margin: '0.4rem 0 0' }}>
+                      {std.detail}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <section className="sec" id="plain-research">
             <div className="shell rv">
-              <p className="pk">04 — Research</p>
+              <p className="pk">05 — Research</p>
               <h2>
                 Two papers <em>under review.</em>
               </h2>
@@ -608,34 +628,6 @@ export const PlainView: React.FC<PlainViewProps> = ({
                         <span key={t}>{t}</span>
                       ))}
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="sec" id="plain-architecture">
-            <div className="shell rv">
-              <p className="pk">05 — Architecture</p>
-              <h2>
-                System architecture &amp; <em>engineering standards.</em>
-              </h2>
-              <div className="p-grid">
-                {ENGINEERING_STANDARDS.map((std) => (
-                  <article
-                    key={std.code}
-                    className="p-card"
-                    onPointerMove={handleCardPointerMove}
-                    onPointerLeave={handleCardPointerLeave}
-                  >
-                    <p className="mo">{std.code}</p>
-                    <h3>{std.title}</h3>
-                    <div className="met">
-                      <span>{std.metric}</span>
-                    </div>
-                    <p className="p-lead" style={{ fontSize: '0.9rem', margin: '0.4rem 0 0' }}>
-                      {std.detail}
-                    </p>
                   </article>
                 ))}
               </div>

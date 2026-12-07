@@ -39,6 +39,22 @@ export const STOPS: StopMeta[] = [
   },
   {
     index: 2,
+    slug: 'citadel',
+    name: 'Citadel',
+    shortTag: 'AegisTrace · Zero-Trust RAG',
+    kicker: 'The Citadel',
+    title: 'AegisTrace: zero-trust enterprise RAG',
+  },
+  {
+    index: 3,
+    slug: 'foundry',
+    name: 'Foundry',
+    shortTag: 'DocumentPro · 6-Agent RAG',
+    kicker: 'The Foundry',
+    title: 'DocumentPro: 6-agent self-healing RAG',
+  },
+  {
+    index: 4,
     slug: 'library',
     name: 'Library',
     shortTag: 'FinBERT + MoE RAG',
@@ -46,7 +62,7 @@ export const STOPS: StopMeta[] = [
     title: 'Financial Document Intelligence',
   },
   {
-    index: 3,
+    index: 5,
     slug: 'vault',
     name: 'Vault',
     shortTag: 'Neural Crypto & FHE',
@@ -54,7 +70,7 @@ export const STOPS: StopMeta[] = [
     title: 'Cryptography with neural networks',
   },
   {
-    index: 4,
+    index: 6,
     slug: 'studio',
     name: 'Studio',
     shortTag: 'Design Philosophy',
@@ -62,7 +78,7 @@ export const STOPS: StopMeta[] = [
     title: 'Design is my hobby',
   },
   {
-    index: 5,
+    index: 7,
     slug: 'workshop',
     name: 'Workshop',
     shortTag: 'ML & GenAI Stack',
@@ -70,7 +86,7 @@ export const STOPS: StopMeta[] = [
     title: 'Toolbox',
   },
   {
-    index: 6,
+    index: 8,
     slug: 'campus',
     name: 'Campus',
     shortTag: 'DigiHIRE & VIT',
@@ -78,7 +94,7 @@ export const STOPS: StopMeta[] = [
     title: 'Experience and education',
   },
   {
-    index: 7,
+    index: 9,
     slug: 'lighthouse',
     name: 'Lighthouse',
     shortTag: 'Hire & Connect',

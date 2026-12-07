@@ -17,9 +17,9 @@ export const PALETTE = {
   leaf: 0x78b074,
 } as const;
 
-export const BUILDING_RADIUS = 8.4;
-export const BUILDING_COUNT = 7;
-export const LABEL_HEIGHTS = [3.9, 5.0, 3.6, 3.5, 3.4, 4.9, 5.6];
+export const BUILDING_RADIUS = 9.4;
+export const BUILDING_COUNT = 9;
+export const LABEL_HEIGHTS = [3.9, 4.8, 4.7, 5.0, 3.6, 3.5, 3.4, 4.9, 5.6];
 
 export interface AtmosphereTheme {
   fog: THREE.Color;

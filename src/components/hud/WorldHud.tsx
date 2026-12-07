@@ -121,7 +121,7 @@ export const WorldHud: React.FC<WorldHudProps> = ({
           Plain view
         </button>
 
-        <button type="button" className="pill cta" onClick={() => onSelectStop(7)}>
+        <button type="button" className="pill cta" onClick={() => onSelectStop(STOPS.length - 1)}>
           Contact
         </button>
       </div>

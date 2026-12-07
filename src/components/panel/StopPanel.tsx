@@ -122,7 +122,7 @@ export const StopPanel: React.FC<StopPanelProps> = ({
               <button type="button" className="btn" onClick={() => onSelectStop(1)}>
                 Take the tour
               </button>
-              <button type="button" className="btn o" onClick={() => onSelectStop(7)}>
+              <button type="button" className="btn o" onClick={() => onSelectStop(STOPS.length - 1)}>
                 Contact
               </button>
               <a
@@ -172,7 +172,6 @@ export const StopPanel: React.FC<StopPanelProps> = ({
         return (
           <>
             {aegisTrace.badge && <span className="badge">{aegisTrace.badge}</span>}
-            <h3 className="g">{aegisTrace.title}</h3>
             <CaseStudyBlock
               problem={aegisTrace.problem}
               built={aegisTrace.built}
@@ -206,11 +205,13 @@ export const StopPanel: React.FC<StopPanelProps> = ({
                 </a>
               )}
             </div>
+          </>
+        );
 
-            <hr className="sep" />
-
+      case 3:
+        return (
+          <>
             {documentPro.badge && <span className="badge">{documentPro.badge}</span>}
-            <h3 className="g">{documentPro.title}</h3>
             <CaseStudyBlock
               problem={documentPro.problem}
               built={documentPro.built}
@@ -244,10 +245,12 @@ export const StopPanel: React.FC<StopPanelProps> = ({
                 </a>
               )}
             </div>
+          </>
+        );
 
-            <hr className="sep" />
-
-            <h3 className="g">{finDoc.title}</h3>
+      case 4:
+        return (
+          <>
             <CaseStudyBlock
               problem={finDoc.problem}
               built={finDoc.built}
@@ -275,7 +278,7 @@ export const StopPanel: React.FC<StopPanelProps> = ({
           </>
         );
 
-      case 3:
+      case 5:
         return (
           <>
             <h3 className="g">Invertible neural-network encryption</h3>
@@ -314,7 +317,7 @@ export const StopPanel: React.FC<StopPanelProps> = ({
           </>
         );
 
-      case 4:
+      case 6:
         return (
           <>
             <p>
@@ -328,7 +331,7 @@ export const StopPanel: React.FC<StopPanelProps> = ({
           </>
         );
 
-      case 5:
+      case 7:
         return (
           <>
             {WORKSHOP_SKILL_GROUPS.map((group) => (
@@ -340,7 +343,7 @@ export const StopPanel: React.FC<StopPanelProps> = ({
           </>
         );
 
-      case 6:
+      case 8:
         return (
           <>
             <h3 className="g">
@@ -396,19 +399,11 @@ export const StopPanel: React.FC<StopPanelProps> = ({
                 <Award size={15} />
                 <span>View certificate</span>
               </button>
-              <a
-                className="btn o"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={CERTIFICATION.verifyUrl}
-              >
-                Verify <ExternalLink size={13} />
-              </a>
             </div>
           </>
         );
 
-      case 7:
+      case 9:
         return (
           <>
             <p>
